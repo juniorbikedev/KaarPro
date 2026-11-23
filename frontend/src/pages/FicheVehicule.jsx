@@ -9,6 +9,7 @@ import DemanderInspection from '../components/DemanderInspection'
 import DemandeVehicule from '../components/DemandeVehicule'
 import Signaler from '../components/Signaler'
 import { BOITES, CARBURANTS, CATEGORIES, ETATS, fcfa, nombre } from '../libelles'
+import Chargement from '../components/Chargement'
 
 /** Cas « Consulter la fiche d'un véhicule ». */
 export default function FicheVehicule() {
@@ -23,7 +24,7 @@ export default function FicheVehicule() {
   }, [id])
 
   if (erreur) return <p className="alerte alerte-erreur">{erreur} <Link to="/vehicules">Retour au catalogue</Link></p>
-  if (!vehicule) return <p className="chargement">Chargement…</p>
+  if (!vehicule) return <Chargement forme="bloc" />
 
   const photos = vehicule.photos ?? []
   // Tout utilisateur connecté peut signaler une annonce, sauf la sienne

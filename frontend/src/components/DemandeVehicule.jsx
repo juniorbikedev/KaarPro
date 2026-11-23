@@ -4,6 +4,7 @@ import { api, erreurApi } from '../api'
 import { useAuth } from '../auth/AuthContext'
 import { dateLisible, fcfa, nbJours } from '../libelles'
 import Calendrier from './Calendrier'
+import Chargement from './Chargement'
 
 /**
  * Bloc de la fiche véhicule : envoyer une demande de location ou d'achat, contacter le partenaire.
@@ -70,7 +71,7 @@ export default function DemandeVehicule({ vehicule }) {
   )
 
   // Tant que la session n'est pas relue, on n'affiche pas l'invitation à se connecter
-  if (chargement) return <article className="carte bloc-calendrier chargement">Chargement…</article>
+  if (chargement) return <Chargement forme="bloc" />
 
   if (!estClient) {
     return (

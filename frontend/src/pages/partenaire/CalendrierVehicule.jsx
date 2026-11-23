@@ -4,6 +4,8 @@ import { api, erreurApi } from '../../api'
 import Calendrier from '../../components/Calendrier'
 import { dateLisible } from '../../libelles'
 import { useEspace } from '../../espace'
+import Icone from '../../components/Icone'
+import Chargement from '../../components/Chargement'
 
 /** Cas « Gérer le calendrier de disponibilité » : le loueur bloque des périodes. */
 export default function CalendrierVehicule() {
@@ -49,12 +51,12 @@ export default function CalendrierVehicule() {
     charger()
   }
 
-  if (!vehicule) return <p className="chargement">Chargement…</p>
+  if (!vehicule) return <Chargement forme="bloc" />
   const aVenir = vehicule.indisponibilites.filter((i) => i.date_fin >= new Date().toISOString().slice(0, 10))
 
   return (
     <section>
-      <p><Link to={`${base}/vehicules`}>← {libelleVehicules}</Link></p>
+      <p><Link to={`${base}/vehicules`} className="retour"><Icone nom="retour" />{libelleVehicules}</Link></p>
       <h1>Calendrier — {vehicule.marque} {vehicule.modele}</h1>
       <div className="grille-2">
         <article className="carte">

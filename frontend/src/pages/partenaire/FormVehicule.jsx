@@ -5,6 +5,7 @@ import { useAuth } from '../../auth/AuthContext'
 import Champ from '../../components/Champ'
 import { BOITES, CARBURANTS, CATEGORIES, ETATS, MODES_OFFRE, modesPourActivite } from '../../libelles'
 import { useEspace } from '../../espace'
+import Icone from '../../components/Icone'
 
 const VIDE = {
   immatriculation: '', marque: '', modele: '', annee: '', categorie: 'berline', carburant: 'essence', boite: 'manuelle',
@@ -96,7 +97,7 @@ export default function FormVehicule() {
 
   return (
     <section className="formulaire-page formulaire-large">
-      <p><Link to={`${base}/vehicules`}>← {libelleVehicules}</Link></p>
+      <p><Link to={`${base}/vehicules`} className="retour"><Icone nom="retour" />{libelleVehicules}</Link></p>
       <h1>{edition ? 'Modifier le véhicule' : 'Publier un véhicule'}</h1>
       <form className="carte formulaire" onSubmit={envoyer} noValidate>
         {erreur.message && !Object.keys(champs).length && <p className="alerte alerte-erreur">{erreur.message}</p>}

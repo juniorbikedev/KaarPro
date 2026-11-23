@@ -2,9 +2,17 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, erreurApi } from '../../api'
 import { fcfa, STATUTS_DEMANDE } from '../../libelles'
+import Icone from '../../components/Icone'
+import Chargement from '../../components/Chargement'
 
-function Chiffre({ libelle, valeur, lien }) {
-  const contenu = <><span className="champ-aide">{libelle}</span><strong>{valeur}</strong></>
+function Chiffre({ libelle, valeur, lien, icone, ton = 'bleu' }) {
+  const contenu = (
+    <>
+      {icone && <span className={`chiffre-icone ton-${ton}`}><Icone nom={icone} /></span>}
+      <span className="champ-aide">{libelle}</span>
+      <strong>{valeur}</strong>
+    </>
+  )
   return lien ? <Link to={lien} className="carte carte-choix chiffre">{contenu}</Link> : <article className="carte chiffre">{contenu}</article>
 }
 
@@ -17,7 +25,7 @@ export default function TableauDeBord() {
     api.get('/admin/tableau-de-bord').then(({ data }) => setDonnees(data.data)).catch((err) => setErreur(erreurApi(err).message))
   }, [])
 
-  if (!donnees) return erreur ? <p className="alerte alerte-erreur">{erreur}</p> : <p className="chargement">Chargement…</p>
+  if (!donnees) return erreur ? <p className="alerte alerte-erreur">{erreur}</p> : <Chargement forme="bloc" />
 
   const { utilisateurs, vehicules, demandes, finances, a_traiter: aTraiter, satisfaction } = donnees
   const maxCommission = Math.max(1, ...donnees.commissions_par_mois.map((m) => m.commission))
@@ -29,18 +37,18 @@ export default function TableauDeBord() {
 
       <h2 className="titre-section">À traiter</h2>
       <div className="grille-chiffres">
-        <Chiffre libelle="Partenaires à valider" valeur={aTraiter.partenaires_a_valider} lien="/admin/partenaires" />
-        <Chiffre libelle="Signalements ouverts" valeur={aTraiter.signalements_ouverts} lien="/admin/signalements" />
-        <Chiffre libelle="Missions sans agent" valeur={aTraiter.missions_a_attribuer} lien="/admin/missions" />
-        <Chiffre libelle="Cautions bloquées" valeur={fcfa(finances.cautions_bloquees)} lien="/admin/paiements" />
+        <Chiffre libelle="Partenaires à valider" valeur={aTraiter.partenaires_a_valider} lien="/admin/partenaires" icone="bouclier" ton="orange" />
+        <Chiffre libelle="Signalements ouverts" valeur={aTraiter.signalements_ouverts} lien="/admin/signalements" icone="alerte" ton="rouge" />
+        <Chiffre libelle="Missions sans agent" valeur={aTraiter.missions_a_attribuer} lien="/admin/missions" icone="mission" ton="orange" />
+        <Chiffre libelle="Cautions bloquées" valeur={fcfa(finances.cautions_bloquees)} lien="/admin/paiements" icone="paiement" />
       </div>
 
       <h2 className="titre-section">Activité</h2>
       <div className="grille-chiffres">
-        <Chiffre libelle="Total encaissé" valeur={fcfa(finances.encaisse)} />
-        <Chiffre libelle="Commissions (total)" valeur={fcfa(finances.commission_totale)} />
-        <Chiffre libelle="Commissions du mois" valeur={fcfa(finances.commission_du_mois)} />
-        <Chiffre libelle="Satisfaction" valeur={satisfaction.nombre_avis ? `${satisfaction.note_moyenne.toLocaleString('fr-FR')}/5 (${satisfaction.nombre_avis} avis)` : '—'} />
+        <Chiffre libelle="Total encaissé" valeur={fcfa(finances.encaisse)} icone="paiement" ton="vert" />
+        <Chiffre libelle="Commissions (total)" valeur={fcfa(finances.commission_totale)} icone="tableau" ton="vert" />
+        <Chiffre libelle="Commissions du mois" valeur={fcfa(finances.commission_du_mois)} icone="calendrier" ton="vert" />
+        <Chiffre libelle="Satisfaction" valeur={satisfaction.nombre_avis ? `${satisfaction.note_moyenne.toLocaleString('fr-FR')}/5 (${satisfaction.nombre_avis} avis)` : '—'} icone="utilisateur" ton="orange" />
       </div>
 
       <div className="grille-2 tableau-de-bord">
@@ -72,22 +80,33 @@ export default function TableauDeBord() {
 
         <article className="carte">
           <h2>Plateforme</h2>
-          <dl className="details">
-            <dt>Clients</dt><dd>{utilisateurs.clients}</dd>
-            <dt>Vendeurs / loueurs</dt><dd>{utilisateurs.partenaires}</dd>
-            <dt>Agents</dt><dd>{utilisateurs.agents}</dd>
-            <dt>Véhicules publiés</dt><dd>{vehicules.publies}</dd>
-            <dt>En location</dt><dd>{vehicules.en_location}</dd>
-            <dt>Vendus</dt><dd>{vehicules.vendus}</dd>
-          </dl>
+          <ul className="mini-chiffres">
+            {[
+              ['utilisateur', 'Clients', utilisateurs.clients],
+              ['bouclier', 'Vendeurs / loueurs', utilisateurs.partenaires],
+              ['mission', 'Agents', utilisateurs.agents],
+              ['voiture', 'Véhicules publiés', vehicules.publies],
+              ['calendrier', 'En location', vehicules.en_location],
+              ['paiement', 'Vendus', vehicules.vendus],
+            ].map(([icone, libelle, valeur]) => (
+              <li key={libelle}><Icone nom={icone} /><strong>{valeur}</strong><span>{libelle}</span></li>
+            ))}
+          </ul>
         </article>
 
         <article className="carte">
           <h2>Véhicules les plus demandés</h2>
           {donnees.vehicules_les_plus_demandes.length === 0 && <p className="champ-aide">Aucune demande pour le moment.</p>}
           <ol className="classement">
-            {donnees.vehicules_les_plus_demandes.map((v) => (
-              <li key={v.id}><Link to={`/vehicules/${v.id}`}>{v.libelle}</Link> <span className="champ-aide">· {v.demandes} demande{v.demandes > 1 ? 's' : ''}</span></li>
+            {donnees.vehicules_les_plus_demandes.map((v, i) => (
+              <li key={v.id}>
+                <span className="classement-rang">{i + 1}</span>
+                <span className="classement-texte">
+                  <Link to={`/vehicules/${v.id}`}>{v.libelle}</Link>
+                  <span className="repartition-barre"><i style={{ width: `${(v.demandes / donnees.vehicules_les_plus_demandes[0].demandes) * 100}%` }} /></span>
+                </span>
+                <strong>{v.demandes}</strong>
+              </li>
             ))}
           </ol>
         </article>

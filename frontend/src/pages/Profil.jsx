@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { api, erreurApi } from '../api'
-import { useAuth } from '../auth/AuthContext'
+import { LIBELLES_ROLE, useAuth } from '../auth/AuthContext'
 import Champ from '../components/Champ'
 
 export default function Profil() {
@@ -29,6 +29,16 @@ export default function Profil() {
   return (
     <section className="formulaire-page">
       <h1>Mon profil</h1>
+      <div className="carte profil-entete">
+        <span className="avatar" aria-hidden="true">
+          {utilisateur.nom.split(' ').filter(Boolean).slice(0, 2).map((mot) => mot[0].toUpperCase()).join('')}
+        </span>
+        <div>
+          <strong>{utilisateur.nom}</strong>
+          <span className="champ-aide">{utilisateur.email}</span>
+        </div>
+        <span className="badge-role">{LIBELLES_ROLE[utilisateur.role]}</span>
+      </div>
       <form className="carte formulaire" onSubmit={envoyer} noValidate>
         {succes && <p className="alerte alerte-succes">{succes}</p>}
         {erreur.message && !Object.keys(erreur.champs).length && <p className="alerte alerte-erreur">{erreur.message}</p>}

@@ -4,6 +4,7 @@ import { api, erreurApi } from '../api'
 import CarteDemande from '../components/CarteDemande'
 import Etoiles from '../components/Etoiles'
 import { fcfa, OPERATEURS } from '../libelles'
+import Chargement from '../components/Chargement'
 
 /** Choix de l'opérateur et du numéro, puis redirection vers la page de paiement de l'opérateur. */
 function FormPaiement({ demande, onFermer }) {
@@ -105,7 +106,7 @@ export default function MesDemandes() {
     }
   }
 
-  if (!demandes) return erreur ? <p className="alerte alerte-erreur">{erreur}</p> : <p className="chargement">Chargement…</p>
+  if (!demandes) return erreur ? <p className="alerte alerte-erreur">{erreur}</p> : <Chargement />
 
   return (
     <section>

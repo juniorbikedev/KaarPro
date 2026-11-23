@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, erreurApi } from '../../api'
 import { dateHeure, echeanceMission } from '../../libelles'
+import Chargement from '../../components/Chargement'
 
 const FILTRES = { disponibles: 'À attribuer', miennes: 'Mes missions', realisees: 'Réalisées' }
 
@@ -41,7 +42,7 @@ export default function Missions() {
         ))}
       </div>
       {erreur && <p className="alerte alerte-erreur">{erreur}</p>}
-      {!missions && <p className="chargement">Chargement…</p>}
+      {!missions && <Chargement />}
       {missions?.length === 0 && <p className="carte vide">Aucune mission dans cette catégorie.</p>}
       <div className="liste-vehicules">
         {missions?.map((m) => {

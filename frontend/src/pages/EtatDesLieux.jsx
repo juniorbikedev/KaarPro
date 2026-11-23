@@ -4,6 +4,8 @@ import { api, erreurApi } from '../api'
 import { useAuth } from '../auth/AuthContext'
 import PhotosConstat from '../components/PhotosConstat'
 import { dateHeure, fcfa, nombre } from '../libelles'
+import Icone from '../components/Icone'
+import Chargement from '../components/Chargement'
 
 const RETOUR = { client: '/demandes', vendeur: '/partenaire/demandes', agent: '/agent/missions', admin: '/admin/missions' }
 const DOCUMENTS = { carte_grise: 'Carte grise', assurance: 'Assurance' }
@@ -44,7 +46,7 @@ export default function EtatDesLieux() {
     api.get(`/etats-des-lieux/${id}`).then(({ data }) => setConstat(data.data)).catch((err) => setErreur(erreurApi(err).message))
   }, [id])
 
-  if (!constat) return erreur ? <p className="alerte alerte-erreur">{erreur}</p> : <p className="chargement">Chargement…</p>
+  if (!constat) return erreur ? <p className="alerte alerte-erreur">{erreur}</p> : <Chargement forme="bloc" />
 
   const v = constat.vehicule
   const inspection = constat.type === 'inspection'
@@ -52,7 +54,7 @@ export default function EtatDesLieux() {
 
   return (
     <section>
-      <p><Link to={RETOUR[utilisateur.role]}>← Retour</Link></p>
+      <p><Link to={RETOUR[utilisateur.role]} className="retour"><Icone nom="retour" />Retour</Link></p>
       <h1>{constat.libelle}</h1>
       <p className="intro">{v.marque} {v.modele} ({v.annee}) · {v.immatriculation}</p>
 

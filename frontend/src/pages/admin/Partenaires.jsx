@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api, erreurApi } from '../../api'
 import { LIBELLES_ACTIVITE } from '../../auth/AuthContext'
+import Chargement from '../../components/Chargement'
 
 const FILTRES = { en_attente: 'En attente', valide: 'Validés', refuse: 'Refusés', '': 'Tous' }
 const STATUT = { en_attente: ['En attente', 'statut-attente'], valide: ['Validé', 'statut-valide'], refuse: ['Refusé', 'statut-refuse'] }
@@ -33,7 +34,7 @@ function Detail({ id, onChange }) {
     window.open(URL.createObjectURL(reponse.data), '_blank', 'noopener')
   }
 
-  if (!partenaire) return <article className="carte">Chargement…</article>
+  if (!partenaire) return <Chargement forme="bloc" />
   const [libelle, classe] = STATUT[partenaire.statut_validation]
 
   return (
@@ -99,7 +100,7 @@ export default function Partenaires() {
             </button>
           ))}
         </div>
-        {selection ? <Detail key={selection} id={selection} onChange={charger} /> : <article className="carte champ-aide">Sélectionnez un partenaire.</article>}
+        {selection ? <Detail key={selection} id={selection} onChange={charger} /> : <article className="carte vide">Sélectionnez un partenaire pour voir ses documents.</article>}
       </div>
     </section>
   )

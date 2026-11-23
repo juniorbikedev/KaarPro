@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, erreurApi } from '../../api'
 import { dateHeure, echeanceMission } from '../../libelles'
+import Chargement from '../../components/Chargement'
 
 const FILTRES = { a_attribuer: 'À attribuer', a_faire: 'En cours', realise: 'Réalisées', '': 'Toutes' }
 const STATUT = { a_attribuer: ['À attribuer', 'statut-attente'], a_faire: ['Confiée', 'statut-valide'], realise: ['Réalisée', 'statut-annule'] }
@@ -30,6 +31,7 @@ function Attribution({ mission, agents, onFait }) {
 
   return (
     <form className="attribution" onSubmit={attribuer}>
+      <span className="attribution-titre">{mission.agent ? 'Confier à un autre agent' : 'Confier la mission'}</span>
       <select className="select" value={agentId} onChange={(e) => setAgentId(e.target.value)} required>
         <option value="">Choisir un agent…</option>
         {agents.map((a) => (
@@ -78,7 +80,7 @@ export default function Missions() {
       {reponse && agents.length === 0 && (
         <p className="alerte alerte-attente">Aucun agent actif. Créez un compte agent dans <Link to="/admin/utilisateurs">Utilisateurs</Link>.</p>
       )}
-      {!reponse && <p className="chargement">Chargement…</p>}
+      {!reponse && <Chargement />}
       {reponse?.data.length === 0 && <p className="carte vide">Aucune mission dans cette catégorie.</p>}
       <div className="liste-vehicules">
         {reponse?.data.map((m) => {

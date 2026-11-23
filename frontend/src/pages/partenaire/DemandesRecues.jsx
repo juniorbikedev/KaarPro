@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { api, erreurApi } from '../../api'
 import CarteDemande from '../../components/CarteDemande'
 import { useEspace } from '../../espace'
+import Chargement from '../../components/Chargement'
 
 const FILTRES = { en_attente: 'En attente', acceptee: 'Acceptées', refusee: 'Refusées', '': 'Toutes' }
 
@@ -65,7 +66,7 @@ export default function DemandesRecues() {
           <button key={valeur} type="button" className={filtre === valeur ? 'onglet onglet-actif' : 'onglet'} onClick={() => setFiltre(valeur)}>{libelle}</button>
         ))}
       </div>
-      {!demandes && <p className="chargement">Chargement…</p>}
+      {!demandes && <Chargement />}
       {demandes?.length === 0 && <p className="carte vide">Aucune demande dans cette catégorie.</p>}
       <div className="liste-vehicules">
         {demandes?.map((d) => (

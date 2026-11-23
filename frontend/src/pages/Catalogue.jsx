@@ -3,6 +3,8 @@ import { useSearchParams } from 'react-router-dom'
 import { api, erreurApi } from '../api'
 import CarteVehicule from '../components/CarteVehicule'
 import { CATEGORIES } from '../libelles'
+import Chargement from '../components/Chargement'
+import Icone from '../components/Icone'
 
 const CHAMPS = ['q', 'offre', 'categorie', 'ville', 'prix_max', 'date_debut', 'date_fin', 'tri', 'page']
 
@@ -46,36 +48,59 @@ export default function Catalogue() {
     <section>
       <h1>Catalogue des véhicules</h1>
       <form className="carte filtres" onSubmit={rechercher}>
-        <input className="select filtre-large" name="q" value={form.q} onChange={changer} placeholder="Marque ou modèle (ex. : Tucson)" aria-label="Recherche" />
-        <select className="select" name="offre" value={form.offre} onChange={changer} aria-label="Type d'offre">
-          <option value="">Louer ou acheter</option>
-          <option value="location">À louer</option>
-          <option value="vente">À vendre</option>
-        </select>
-        <select className="select" name="categorie" value={form.categorie} onChange={changer} aria-label="Catégorie">
-          <option value="">Toutes catégories</option>
-          {Object.entries(CATEGORIES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-        </select>
-        <input className="select" name="ville" value={form.ville} onChange={changer} placeholder="Ville" aria-label="Ville" />
-        <input className="select" name="prix_max" type="number" min="0" step="1000" value={form.prix_max} onChange={changer}
-          placeholder={form.offre === 'vente' ? 'Prix max (FCFA)' : 'Prix max / jour (FCFA)'} aria-label="Prix maximum" />
+        <label className="filtre filtre-large">
+          <span>Véhicule</span>
+          <input className="select" name="q" value={form.q} onChange={changer} placeholder="Marque ou modèle (ex. : Tucson)" />
+        </label>
+        <label className="filtre">
+          <span>Offre</span>
+          <select className="select" name="offre" value={form.offre} onChange={changer}>
+            <option value="">Tout</option>
+            <option value="location">À louer</option>
+            <option value="vente">À vendre</option>
+          </select>
+        </label>
+        <label className="filtre">
+          <span>Catégorie</span>
+          <select className="select" name="categorie" value={form.categorie} onChange={changer}>
+            <option value="">Toutes</option>
+            {Object.entries(CATEGORIES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+        </label>
+        <label className="filtre">
+          <span>Ville</span>
+          <input className="select" name="ville" value={form.ville} onChange={changer} placeholder="Ex. : Dakar" />
+        </label>
+        <label className="filtre">
+          <span>{form.offre === 'vente' ? 'Prix maximum' : 'Prix max par jour'}</span>
+          <input className="select" name="prix_max" type="number" min="0" step="1000" value={form.prix_max} onChange={changer} placeholder="FCFA" />
+        </label>
         {form.offre !== 'vente' && (
           <>
-            <label className="filtre-date">Du <input className="select" type="date" name="date_debut" value={form.date_debut} onChange={changer} /></label>
-            <label className="filtre-date">au <input className="select" type="date" name="date_fin" value={form.date_fin} min={form.date_debut || undefined} onChange={changer} /></label>
+            <label className="filtre">
+              <span>Disponible du</span>
+              <input className="select" type="date" name="date_debut" value={form.date_debut} onChange={changer} />
+            </label>
+            <label className="filtre">
+              <span>au</span>
+              <input className="select" type="date" name="date_fin" value={form.date_fin} min={form.date_debut || undefined} onChange={changer} />
+            </label>
           </>
         )}
-        <select className="select" name="tri" value={form.tri} onChange={changer} aria-label="Tri">
-          <option value="">Plus récents</option>
-          <option value="prix_croissant">Prix croissant</option>
-          <option value="prix_decroissant">Prix décroissant</option>
-        </select>
-        <button className="bouton">Rechercher</button>
+        <label className="filtre">
+          <span>Trier par</span>
+          <select className="select" name="tri" value={form.tri} onChange={changer}>
+            <option value="">Plus récents</option>
+            <option value="prix_croissant">Prix croissant</option>
+            <option value="prix_decroissant">Prix décroissant</option>
+          </select>
+        </label>
+        <button className="bouton filtres-bouton"><Icone nom="loupe" />Rechercher</button>
       </form>
 
       {erreur && <p className="alerte alerte-erreur">{erreur}</p>}
       {chargement ? (
-        <p className="chargement">Chargement…</p>
+        <Chargement forme="grille" nombre={4} />
       ) : (
         <>
           <p className="champ-aide">{meta?.total ?? 0} véhicule(s) trouvé(s)</p>

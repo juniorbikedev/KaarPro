@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, erreurApi } from '../../api'
 import { dateHeure, fcfa } from '../../libelles'
+import Chargement from '../../components/Chargement'
 
 const FILTRES = { reussi: 'Réussis', en_attente: 'En attente', echoue: 'Échoués', '': 'Tous' }
 const STATUT = { reussi: ['Réussi', 'statut-valide'], en_attente: ['En attente', 'statut-attente'], echoue: ['Échoué', 'statut-refuse'] }
@@ -82,7 +83,7 @@ export default function Paiements() {
         ))}
       </div>
       <article className="carte">
-        {!reponse && <p className="chargement">Chargement…</p>}
+        {!reponse && <Chargement />}
         {reponse?.data.length === 0 && <p className="champ-aide">Aucun paiement.</p>}
         {reponse?.data.length > 0 && (
           <div className="tableau-defilant">

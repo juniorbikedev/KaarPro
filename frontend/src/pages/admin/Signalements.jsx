@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, erreurApi } from '../../api'
 import { dateHeure, MOTIFS_SIGNALEMENT } from '../../libelles'
+import Chargement from '../../components/Chargement'
 
 const FILTRES = { ouvert: 'Ouverts', traite: 'Traités', rejete: 'Rejetés', '': 'Tous' }
 const STATUT = { ouvert: ['Ouvert', 'statut-attente'], traite: ['Traité', 'statut-valide'], rejete: ['Rejeté', 'statut-annule'] }
@@ -59,7 +60,7 @@ export default function Signalements() {
           <button key={valeur} type="button" className={filtre === valeur ? 'onglet onglet-actif' : 'onglet'} onClick={() => setFiltre(valeur)}>{libelle}</button>
         ))}
       </div>
-      {!liste && <p className="chargement">Chargement…</p>}
+      {!liste && <Chargement />}
       {liste?.length === 0 && <p className="carte vide">Aucun signalement dans cette catégorie.</p>}
       <div className="liste-vehicules">
         {liste?.map((s) => {

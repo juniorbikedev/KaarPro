@@ -601,3 +601,125 @@ a.chiffre:hover { border-color: var(--bord-fort); box-shadow: var(--ombre-2); }
   .bienvenue { flex-direction: column; padding: 1.5rem; }
   .bienvenue h1 { font-size: 1.55rem; }
 }
+
+/* ---------------------------------------------------------------- Tableau de bord */
+.titre-section { display: flex; align-items: center; gap: .6rem; font-size: .78rem; font-weight: 800; letter-spacing: .08em; color: var(--gris); }
+.titre-section::after { content: ''; flex: 1; height: 1px; background: var(--bord); }
+.chiffre { position: relative; gap: .3rem; }
+.chiffre-icone { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 11px; margin-bottom: .35rem; background: var(--bleu-clair); color: var(--bleu); }
+.chiffre-icone .icone { width: 1.2rem; height: 1.2rem; }
+.chiffre-icone.ton-orange { background: #fff1e8; color: var(--orange); }
+.chiffre-icone.ton-vert { background: #e8f6ee; color: var(--vert); }
+.chiffre-icone.ton-rouge { background: #fdecea; color: var(--rouge); }
+.histogramme { background-image: repeating-linear-gradient(to top, transparent 0, transparent 39px, var(--bord) 39px, var(--bord) 40px); background-position: 0 1.6rem; }
+.histogramme-colonne > .histogramme-barre { background: linear-gradient(to top, var(--orange), #f6a06a); border-radius: 8px 8px 2px 2px; box-shadow: 0 6px 14px -8px rgba(232, 89, 12, .8); }
+.repartition-barre { height: 10px; }
+.repartition-barre i { background: linear-gradient(90deg, var(--bleu), #3b64a8); }
+
+/* ---------------------------------------------------------------- Formulaire de publication : sections numérotées */
+.formulaire-large .formulaire, .formulaire-large form.formulaire { counter-reset: section; }
+.formulaire-large .formulaire > h2 { counter-increment: section; display: flex; align-items: center; gap: .6rem; font-size: 1.05rem; padding-top: 1.1rem; margin-top: .4rem; border-top: 1px solid var(--bord); }
+.formulaire-large .formulaire > h2:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+.formulaire-large .formulaire > h2::before { content: counter(section); display: grid; place-items: center; width: 1.75rem; height: 1.75rem; flex: none; border-radius: 50%; background: var(--orange); color: #fff; font-size: .85rem; font-weight: 800; }
+
+/* ---------------------------------------------------------------- Profil */
+.profil-entete { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; background: linear-gradient(135deg, #fff, var(--bleu-clair)); }
+.profil-entete > div { display: grid; gap: .1rem; flex: 1; min-width: 0; }
+.profil-entete strong { color: var(--bleu); font-size: 1.1rem; }
+.avatar { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; flex: none; border-radius: 50%; background: linear-gradient(135deg, var(--bleu), #2c4f8a); color: #fff; font-weight: 800; font-size: 1.15rem; letter-spacing: .02em; box-shadow: 0 8px 18px -10px rgba(31, 56, 100, .8); }
+
+/* ---------------------------------------------------------------- Messagerie */
+.ligne { transition: background .15s, border-color .15s; }
+.ligne-active { border-color: transparent; background: var(--bleu-clair); box-shadow: inset 3px 0 0 var(--orange); }
+.fil-entete strong { color: var(--bleu); }
+.fil-messages { background: linear-gradient(var(--blanc), #fafbfd); border-radius: 12px; padding: .5rem; }
+.bulle { box-shadow: var(--ombre-1); }
+.fil-saisie textarea { border-radius: 14px; }
+
+@media (max-width: 760px) {
+  .grille-chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .chiffre { padding: 1rem; }
+  .chiffre strong { font-size: 1.15rem; }
+  .tuiles { gap: .6rem; }
+  .tuile { flex-direction: row; align-items: center; padding: .9rem 1rem; }
+  .tuile-fleche { position: static; }
+  .tuile-texte { flex: 1; }
+}
+
+/* ---------------------------------------------------------------- Chargements : emplacements animés */
+.visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes reflet { from { background-position: -320px 0; } to { background-position: calc(100% + 320px) 0; } }
+.squelette { display: grid; gap: .75rem; }
+.squelette-grille { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.squelette-carte { display: flex; gap: 1rem; align-items: center; background: var(--blanc); border: 1px solid var(--bord); border-radius: 16px; padding: 1.1rem; }
+.squelette-grille .squelette-carte { flex-direction: column; align-items: stretch; padding: 0; overflow: hidden; }
+.squelette-bloc .squelette-carte { min-height: 260px; align-items: flex-start; padding: 1.5rem; }
+.squelette-image, .squelette-ligne { display: block; border-radius: 8px; background: linear-gradient(90deg, #edf1f7 0, #f7f9fc 50%, #edf1f7 100%) no-repeat; background-size: 320px 100%; background-color: #edf1f7; animation: reflet 1.3s ease-in-out infinite; }
+.squelette-image { width: 128px; height: 82px; flex: none; border-radius: 12px; }
+.squelette-grille .squelette-image { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 0; }
+.squelette-textes { display: grid; gap: .6rem; flex: 1; width: 100%; }
+.squelette-grille .squelette-textes { padding: 1rem 1.1rem 1.2rem; }
+.squelette-ligne { height: .8rem; }
+.squelette-ligne:first-child { height: 1.05rem; }
+@media (prefers-reduced-motion: reduce) { .squelette-image, .squelette-ligne { animation: none; } }
+
+/* ---------------------------------------------------------------- Filtres du catalogue avec étiquettes */
+.filtres { align-items: flex-end; gap: .75rem; }
+.filtre { display: grid; gap: .3rem; flex: 1 1 165px; min-width: 0; }
+.filtre > span { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--gris); }
+.filtre .select { width: 100%; }
+.filtres .filtre-large { flex: 2.5 1 280px; }
+.filtres-bouton { flex: 0 0 auto; height: 2.85rem; }
+
+/* ---------------------------------------------------------------- Cartes du catalogue : titres sur deux lignes au plus */
+.carte-vehicule h2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------------------------------------------------------------- Tableau de bord : plateforme et classement */
+.mini-chiffres { list-style: none; margin: .25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+.mini-chiffres li { display: grid; gap: .1rem; background: var(--fond); border-radius: 12px; padding: .7rem .75rem; }
+.mini-chiffres .icone { color: var(--orange); width: 1.15rem; height: 1.15rem; margin-bottom: .2rem; }
+.mini-chiffres strong { font-size: 1.3rem; color: var(--bleu); line-height: 1.1; }
+.mini-chiffres span { font-size: .78rem; color: var(--gris); }
+.classement { list-style: none; padding: 0; gap: .7rem; }
+.classement li { display: grid; grid-template-columns: 1.9rem 1fr auto; align-items: center; gap: .7rem; }
+.classement-rang { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--bleu-clair); color: var(--bleu); font-weight: 800; font-size: .85rem; }
+.classement li:first-child .classement-rang { background: var(--orange); color: #fff; }
+.classement-texte { display: grid; gap: .3rem; min-width: 0; }
+.classement-texte a { font-weight: 600; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.classement-texte a:hover { text-decoration: underline; }
+.classement-texte .repartition-barre { height: 6px; }
+
+/* ---------------------------------------------------------------- Listes de détails et documents */
+.details { gap: 0 1rem; }
+.details dt, .details dd { padding: .45rem 0; border-bottom: 1px dashed var(--bord); }
+.details dd { font-weight: 600; }
+.liste-docs { list-style: none; padding: 0; gap: .45rem; }
+.liste-docs li { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; background: var(--fond); border-radius: 10px; padding: .55rem .75rem; }
+.liste-docs li::before { content: ''; width: 1.2rem; height: 1.2rem; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8590c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l4 4v14H7z'/%3E%3Cpath d='M14 3v4h4M10 12h5M10 16h3'/%3E%3C/svg%3E") no-repeat center / contain; }
+
+/* ---------------------------------------------------------------- Page de paiement */
+.page-paiement .carte { padding: 0 0 1.35rem; overflow: hidden; }
+.page-paiement .carte > *:not(.paiement-entete) { margin-left: 1.35rem; margin-right: 1.35rem; }
+.page-paiement .bandeau-simulateur { margin-top: 1rem; }
+.paiement-entete { display: grid; justify-items: center; gap: .3rem; text-align: center; color: #fff; padding: 1.75rem 1rem 1.5rem; background: linear-gradient(135deg, #172a4d, var(--bleu)); }
+.paiement-entete.operateur-wave { background: linear-gradient(135deg, #0d5fa8, #1d9bf0); }
+.paiement-entete.operateur-orange_money { background: linear-gradient(135deg, #e8590c, #ff8a2b); }
+.paiement-entete h1 { color: #fff; margin: 0; font-size: 2.1rem; word-spacing: .12em; }
+.paiement-entete > span:last-child { opacity: .9; font-size: .9rem; }
+.paiement-operateur { background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .35); border-radius: 99px; padding: .2rem .8rem; font-weight: 800; font-size: .82rem; }
+.page-paiement .actions .bouton { flex: 1; }
+
+/* ---------------------------------------------------------------- Missions : panneau d'attribution */
+.attribution { background: var(--fond); border: 1px solid var(--bord); border-radius: 14px; padding: .9rem; }
+.attribution-titre { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--gris); }
+.attribution .actions { margin-top: .25rem; }
+
+/* ---------------------------------------------------------------- Téléphone : la rangée de liens montre qu'elle défile */
+@media (max-width: 760px) {
+  .entete .menu { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); padding-right: 2.5rem; }
+  .mini-chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filtres-bouton { width: 100%; }
+  .filtres { gap: .65rem; }
+  .filtre { flex: 1 1 calc(50% - .35rem); }
+  .filtres .filtre-large, .filtre:last-of-type { flex-basis: 100%; }
+}

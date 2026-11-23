@@ -4,6 +4,7 @@ import { api, erreurApi } from '../../api'
 import { SansPhoto } from '../../components/CarteVehicule'
 import { ETATS, MODES_OFFRE, fcfa } from '../../libelles'
 import { useEspace } from '../../espace'
+import Chargement from '../../components/Chargement'
 
 /** Cas « Gérer ses véhicules ». */
 export default function MesVehicules() {
@@ -40,7 +41,7 @@ export default function MesVehicules() {
         </p>
       )}
       {erreur && <p className="alerte alerte-erreur">{erreur}</p>}
-      {vehicules === null && !erreur && <p className="chargement">Chargement…</p>}
+      {vehicules === null && !erreur && <Chargement />}
       {vehicules?.length === 0 && <article className="carte vide">{parc ? 'Aucun véhicule dans le parc pour le moment.' : "Vous n'avez encore publié aucun véhicule."}</article>}
       <div className="liste-vehicules">
         {vehicules?.map((v) => (

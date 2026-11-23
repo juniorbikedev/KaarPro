@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { api, erreurApi } from '../../api'
 import { dateHeure, fcfa } from '../../libelles'
 import { useEspace } from '../../espace'
+import Chargement from '../../components/Chargement'
 
 /** Cas « Consulter ses encaissements » : ce que les clients ont payé, la commission, le net qui revient au partenaire. */
 export default function Encaissements() {
@@ -13,7 +14,7 @@ export default function Encaissements() {
     api.get(`${base}/paiements`).then(({ data }) => setReponse(data)).catch((err) => setErreur(erreurApi(err).message))
   }, [base])
 
-  if (!reponse) return erreur ? <p className="alerte alerte-erreur">{erreur}</p> : <p className="chargement">Chargement…</p>
+  if (!reponse) return erreur ? <p className="alerte alerte-erreur">{erreur}</p> : <Chargement forme="bloc" />
   const { data: paiements, totaux } = reponse
 
   return (

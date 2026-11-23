@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router-dom'
 import { api, erreurApi } from '../api'
 import { useAuth } from '../auth/AuthContext'
 import { dateLisible, fcfa, nombre } from '../libelles'
+import Icone from '../components/Icone'
+import Chargement from '../components/Chargement'
 
 // Sur un contrat, la date complète (avec l'année) est indispensable
 const horodatage = (iso) => new Date(iso).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })
@@ -30,7 +32,7 @@ export default function Contrat() {
     }
   }
 
-  if (!contrat) return erreur ? <p className="alerte alerte-erreur">{erreur}</p> : <p className="chargement">Chargement…</p>
+  if (!contrat) return erreur ? <p className="alerte alerte-erreur">{erreur}</p> : <Chargement forme="bloc" />
 
   const location = contrat.type === 'location'
   const retour = { client: '/demandes', vendeur: '/partenaire/demandes', admin: '/admin/parc/demandes' }[utilisateur.role]
@@ -39,7 +41,7 @@ export default function Contrat() {
   return (
     <section>
       <div className="titre-actions sans-impression">
-        <Link to={retour}>← Retour aux demandes</Link>
+        <Link to={retour} className="retour"><Icone nom="retour" />Retour aux demandes</Link>
         <button type="button" className="bouton bouton-discret" onClick={() => window.print()}>Imprimer / PDF</button>
       </div>
 

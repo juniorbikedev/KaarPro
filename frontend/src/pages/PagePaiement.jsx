@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { api, erreurApi } from '../api'
 import { fcfa } from '../libelles'
+import Chargement from '../components/Chargement'
 
 const INTERVALLE = 5_000 // vérification de la confirmation PayTech, en millisecondes
 
@@ -44,20 +45,23 @@ export default function PagePaiement() {
     }
   }
 
-  if (!paiement) return erreur ? <p className="alerte alerte-erreur">{erreur}</p> : <p className="chargement">Chargement…</p>
+  if (!paiement) return erreur ? <p className="alerte alerte-erreur">{erreur}</p> : <Chargement forme="bloc" />
 
   return (
     <section className="page-paiement">
       <article className="carte">
         {paiement.simulation && <p className="bandeau-simulateur">Simulateur de paiement — mode développement, aucun argent n’est débité</p>}
-        <h1>{paiement.simulation ? paiement.operateur_libelle : `Paiement ${paiement.operateur_libelle}`}</h1>
+        <div className={`paiement-entete operateur-${paiement.operateur}`}>
+          <span className="paiement-operateur">{paiement.operateur_libelle}</span>
+          <h1>{fcfa(paiement.montant_total)}</h1>
+          <span>à payer à KaarPro (TerangaAuto)</span>
+        </div>
         <dl className="details">
           <dt>Bénéficiaire</dt><dd>KaarPro (TerangaAuto)</dd>
           <dt>Objet</dt><dd>{paiement.demande.type === 'location' ? 'Location' : 'Achat'} — {paiement.demande.vehicule}</dd>
           <dt>Compte débité</dt><dd>{paiement.telephone}</dd>
           <dt>Référence</dt><dd>{paiement.reference}</dd>
           {paiement.montant_caution > 0 && <><dt>Dont caution</dt><dd>{fcfa(paiement.montant_caution)}</dd></>}
-          <dt>Montant</dt><dd><strong className="montant-paiement">{fcfa(paiement.montant_total)}</strong></dd>
         </dl>
 
         {paiement.statut === 'en_attente' && paiement.simulation && (

@@ -4,6 +4,8 @@ import { api, erreurApi } from '../../api'
 import Champ from '../../components/Champ'
 import PhotosConstat from '../../components/PhotosConstat'
 import { NIVEAUX_CARBURANT, fcfa, nombre } from '../../libelles'
+import Icone from '../../components/Icone'
+import Chargement from '../../components/Chargement'
 
 const DOCUMENTS = { carte_grise: 'Carte grise', assurance: 'Assurance' }
 const km = (n) => `${nombre(n)} km`
@@ -63,7 +65,7 @@ export default function RealiserEtatDesLieux() {
 
   const changer = (e) => setValeurs({ ...valeurs, [e.target.name]: e.target.value })
 
-  if (!mission) return message ? <p className="alerte alerte-erreur">{message}</p> : <p className="chargement">Chargement…</p>
+  if (!mission) return message ? <p className="alerte alerte-erreur">{message}</p> : <Chargement forme="bloc" />
 
   const v = mission.vehicule
   const inspection = mission.type === 'inspection'
@@ -100,7 +102,7 @@ export default function RealiserEtatDesLieux() {
 
   return (
     <section>
-      <p><Link to="/agent/missions">← Missions</Link></p>
+      <p><Link to="/agent/missions" className="retour"><Icone nom="retour" />Missions</Link></p>
       <h1>{mission.libelle}</h1>
       <p className="intro">
         {v.marque} {v.modele} ({v.annee}) · {v.immatriculation} — {inspection ? `partenaire : ${mission.partenaire.nom_commercial}` : `client : ${mission.demande.client.nom}`}
