@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { CATEGORIES, fcfa } from '../libelles'
+import Icone from './Icone'
 
 /** Illustration affichée quand un véhicule n'a pas encore de photo. */
 export function SansPhoto() {
@@ -19,19 +20,25 @@ export default function CarteVehicule({ vehicule, lien }) {
 
   return (
     <Link to={lien ?? `/vehicules/${vehicule.id}`} className="carte carte-vehicule">
-      <div className="vignette">{photo ? <img src={photo} alt={`${vehicule.marque} ${vehicule.modele}`} loading="lazy" /> : <SansPhoto />}</div>
-      <div className="carte-vehicule-corps">
-        <div className="pastilles">
+      <div className="vignette">
+        {photo ? <img src={photo} alt={`${vehicule.marque} ${vehicule.modele}`} loading="lazy" /> : <SansPhoto />}
+        <div className="pastilles pastilles-photo">
           {vehicule.a_louer && <span className="pastille pastille-location">À louer</span>}
           {vehicule.a_vendre && <span className="pastille pastille-vente">À vendre</span>}
-          {vehicule.partenaire?.est_interne && <span className="pastille pastille-terangaauto" title="Véhicule du parc de TerangaAuto">TerangaAuto</span>}
-          {vehicule.verifie_le && <span className="pastille pastille-verifie" title="Le véhicule correspond à ses documents">✓ Vérifié par un agent</span>}
         </div>
+        {vehicule.partenaire?.est_interne && <span className="pastille pastille-terangaauto pastille-coin" title="Véhicule du parc de TerangaAuto">TerangaAuto</span>}
+      </div>
+      <div className="carte-vehicule-corps">
         <h2>{vehicule.marque} {vehicule.modele}</h2>
-        <p className="champ-aide">{vehicule.annee} · {CATEGORIES[vehicule.categorie]} · {vehicule.ville}</p>
+        <p className="carte-vehicule-meta">
+          <span>{vehicule.annee}</span><span>{CATEGORIES[vehicule.categorie]}</span>
+          <span className="avec-icone"><Icone nom="lieu" />{vehicule.ville}</span>
+        </p>
+        {vehicule.verifie_le && <span className="pastille pastille-verifie" title="Le véhicule correspond à ses documents">✓ Vérifié par un agent</span>}
         <div className="prix">
           {vehicule.a_louer && <span><strong>{fcfa(vehicule.prix_jour)}</strong> / jour</span>}
-          {vehicule.a_vendre && <span><strong>{fcfa(vehicule.prix_vente)}</strong></span>}
+          {vehicule.a_vendre && <span>{vehicule.a_louer ? 'ou ' : ''}<strong>{fcfa(vehicule.prix_vente)}</strong></span>}
+          <Icone nom="fleche" className="icone carte-vehicule-fleche" />
         </div>
       </div>
     </Link>

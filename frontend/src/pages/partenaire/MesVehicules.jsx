@@ -41,7 +41,7 @@ export default function MesVehicules() {
       )}
       {erreur && <p className="alerte alerte-erreur">{erreur}</p>}
       {vehicules === null && !erreur && <p className="chargement">Chargement…</p>}
-      {vehicules?.length === 0 && <article className="carte">{parc ? 'Aucun véhicule dans le parc pour le moment.' : "Vous n'avez encore publié aucun véhicule."}</article>}
+      {vehicules?.length === 0 && <article className="carte vide">{parc ? 'Aucun véhicule dans le parc pour le moment.' : "Vous n'avez encore publié aucun véhicule."}</article>}
       <div className="liste-vehicules">
         {vehicules?.map((v) => (
           <article key={v.id} className={`carte ligne-vehicule ${v.statut_publication === 'retire' ? 'retire' : ''}`}>

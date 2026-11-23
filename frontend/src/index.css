@@ -282,7 +282,7 @@ input[type='file']::file-selector-button { font: inherit; font-weight: 700; colo
 .montant-paiement { font-size: 1.25rem; color: var(--bleu); }
 .chiffres { margin-bottom: 1rem; }
 .chiffres .carte { display: grid; gap: .2rem; }
-.chiffres strong { font-size: 1.5rem; color: var(--bleu); letter-spacing: -.02em; }
+.chiffres strong { font-size: 1.5rem; color: var(--bleu); word-spacing: .1em; font-variant-numeric: tabular-nums; }
 .tableau-defilant { overflow-x: auto; }
 .restitution { display: grid; gap: .4rem; margin-top: .4rem; min-width: 200px; }
 
@@ -329,7 +329,7 @@ button.etoile { font-size: 1.6rem; cursor: pointer; }
 .titre-section { font-size: 1rem; color: var(--gris); text-transform: uppercase; letter-spacing: .04em; margin: 1.25rem 0 .6rem; }
 .grille-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .75rem; }
 .chiffre { display: grid; gap: .2rem; text-decoration: none; color: inherit; }
-.chiffre strong { font-size: 1.5rem; color: var(--bleu); letter-spacing: -.02em; }
+.chiffre strong { font-size: 1.5rem; color: var(--bleu); word-spacing: .1em; font-variant-numeric: tabular-nums; }
 .chiffre { transition: border-color .15s, box-shadow .15s; }
 a.chiffre:hover { border-color: var(--bord-fort); box-shadow: var(--ombre-2); }
 .tableau-de-bord { margin-top: 1.25rem; }
@@ -523,4 +523,81 @@ a.chiffre:hover { border-color: var(--bord-fort); box-shadow: var(--ombre-2); }
 }
 @media (max-width: 520px) {
   .pied-haut { grid-template-columns: 1fr; }
+}
+
+/* ---------------------------------------------------------------- Icônes, apparition des pages */
+.icone { width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; }
+.avec-icone { display: inline-flex; align-items: center; gap: .3rem; }
+@keyframes apparition { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.contenu > * { animation: apparition .35s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .contenu > *, .carte-vehicule, .tuile { animation: none !important; transition: none !important; } }
+.retour { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--gris); background: var(--blanc); border: 1px solid var(--bord); border-radius: 99px; padding: .35rem .85rem .35rem .65rem; box-shadow: var(--ombre-1); transition: color .15s, border-color .15s; }
+.retour:hover { color: var(--bleu); border-color: var(--bord-fort); }
+
+/* ---------------------------------------------------------------- Cartes véhicules */
+.vignette { position: relative; }
+.pastilles-photo { position: absolute; left: .6rem; top: .6rem; }
+.pastilles-photo .pastille, .pastille-coin { box-shadow: 0 2px 8px rgba(16, 24, 40, .18); }
+.pastilles-photo .pastille-location { background: rgba(255, 255, 255, .94); }
+.pastilles-photo .pastille-vente { background: rgba(255, 244, 237, .96); }
+.pastille-coin { position: absolute; right: .6rem; top: .6rem; }
+.carte-vehicule-corps { gap: .45rem; padding: 1rem 1.1rem 1.1rem; flex: 1; }
+.carte-vehicule-corps .pastille-verifie { justify-self: start; }
+.carte-vehicule-meta { display: flex; flex-wrap: wrap; gap: .15rem .9rem; margin: 0; color: var(--gris); font-size: .86rem; }
+.carte-vehicule .prix { margin-top: auto; padding-top: .7rem; border-top: 1px solid var(--bord); position: relative; padding-right: 2rem; }
+.carte-vehicule .prix strong { color: var(--bleu); font-size: 1.05rem; }
+.carte-vehicule-fleche { position: absolute; right: 0; bottom: .1rem; width: 1.9rem; height: 1.9rem; padding: .4rem; border-radius: 50%; background: var(--bleu-clair); color: var(--bleu); transition: background .2s, color .2s, transform .2s; }
+.carte-vehicule:hover .carte-vehicule-fleche { background: var(--orange); color: #fff; transform: translateX(2px); }
+
+/* ---------------------------------------------------------------- Fiche véhicule */
+.galerie-principale { position: relative; }
+.compteur-photos { position: absolute; right: .8rem; bottom: .8rem; background: rgba(16, 24, 40, .72); color: #fff; font-size: .8rem; font-weight: 700; border-radius: 99px; padding: .2rem .65rem; backdrop-filter: blur(4px); }
+.bloc-prix { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; margin: 1rem 0; }
+.bloc-prix > div { display: grid; gap: .1rem; background: linear-gradient(135deg, var(--bleu-clair), #f3f6fc); border: 1px solid #d6e0f0; border-radius: 14px; padding: .8rem 1rem; }
+.bloc-prix-libelle { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--orange); }
+.bloc-prix strong { font-size: 1.45rem; color: var(--bleu); line-height: 1.2; word-spacing: .12em; font-variant-numeric: tabular-nums; }
+.bloc-prix strong + span { color: var(--gris); font-size: .9rem; }
+.bloc-prix small { color: var(--gris); font-size: .78rem; }
+.specs { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.specs li { display: grid; gap: .1rem; background: var(--fond); border-radius: 12px; padding: .65rem .75rem; }
+.specs .icone { color: var(--orange); width: 1.25rem; height: 1.25rem; margin-bottom: .15rem; }
+.specs span { font-size: .74rem; color: var(--gris); font-weight: 600; }
+.specs strong { font-size: .93rem; }
+.etat-vehicule { display: flex; align-items: center; gap: .5rem; color: var(--gris); font-size: .9rem; margin: 0 0 .75rem; }
+
+/* ---------------------------------------------------------------- Demandes, états vides */
+.carte-demande { border-left-width: 4px; }
+.bord-statut-attente { border-left-color: #f2b33d; }
+.bord-statut-valide { border-left-color: #2ea56b; }
+.bord-statut-refuse { border-left-color: #e0685c; }
+.bord-statut-annule { border-left-color: var(--bord-fort); }
+.vide { display: grid; justify-items: center; gap: .6rem; text-align: center; color: var(--gris); padding: 2.5rem 1.5rem; border-style: dashed; border-color: var(--bord-fort); background: rgba(255, 255, 255, .6); box-shadow: none; }
+.vide::before { content: ''; width: 3rem; height: 3rem; border-radius: 50%; background: var(--bleu-clair) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f3864' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l2.5-7h11L20 13v6H4z'/%3E%3Cpath d='M4 13h5l1 2h4l1-2h5'/%3E%3C/svg%3E") no-repeat center / 1.4rem; }
+
+/* ---------------------------------------------------------------- Mon espace */
+.espace { display: grid; gap: 1.5rem; }
+.bienvenue { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; color: #fff; border-radius: 22px; padding: 2rem 2.25rem;
+  background: radial-gradient(circle at 92% 0%, rgba(232, 89, 12, .35), transparent 40%), linear-gradient(135deg, #172a4d, var(--bleu) 60%, #2c4f8a); box-shadow: 0 24px 48px -30px rgba(23, 42, 77, .8); }
+.bienvenue::after { content: ''; position: absolute; right: -70px; bottom: -110px; width: 260px; height: 260px; border-radius: 50%; border: 40px solid rgba(255, 255, 255, .06); }
+.bienvenue h1 { color: #fff; font-size: 2rem; margin: 0 0 .35rem; }
+.bienvenue p { margin: 0; opacity: .9; max-width: 60ch; }
+.bienvenue .bienvenue-date { color: #ffc8a6; font-weight: 700; font-size: .85rem; opacity: 1; margin-bottom: .4rem; }
+.bienvenue-role { position: relative; z-index: 1; flex: none; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .25); border-radius: 99px; padding: .3rem .85rem; font-size: .82rem; font-weight: 700; }
+.bienvenue-date::first-letter { text-transform: uppercase; }
+.tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .9rem; }
+.tuile { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: .85rem; text-decoration: none; color: inherit; background: var(--blanc); border: 1px solid var(--bord); border-radius: 16px; padding: 1.1rem 1.15rem; box-shadow: var(--ombre-1); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.tuile:hover { border-color: #f3b48f; box-shadow: var(--ombre-2); transform: translateY(-2px); }
+.tuile-icone { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; flex: none; border-radius: 13px; background: var(--bleu-clair); color: var(--bleu); transition: background .2s, color .2s; }
+.tuile-icone .icone { width: 1.45rem; height: 1.45rem; }
+.tuile:hover .tuile-icone { background: var(--orange); color: #fff; }
+.tuile-texte { display: grid; gap: .25rem; min-width: 0; }
+.tuile-texte strong { color: var(--bleu); font-size: 1.02rem; }
+.tuile-texte span { color: var(--gris); font-size: .86rem; line-height: 1.4; }
+.tuile-fleche { position: absolute; top: 1.2rem; right: 1.1rem; color: #b3bccb; transition: color .2s, transform .2s; }
+.tuile:hover .tuile-fleche { color: var(--orange); transform: translateX(3px); }
+
+@media (max-width: 760px) {
+  .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bienvenue { flex-direction: column; padding: 1.5rem; }
+  .bienvenue h1 { font-size: 1.55rem; }
 }

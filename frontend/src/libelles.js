@@ -19,9 +19,15 @@ export function modesPourActivite(typeActivite) {
   return ['location', 'vente', 'vente_et_location']
 }
 
+/** Nombre à la française. L'espace fine insécable des milliers devient une espace insécable normale :
+ * certaines polices la dessinent si étroite que « 58 000 000 » se lit « 58000000 ». */
+export function nombre(n) {
+  return new Intl.NumberFormat('fr-FR').format(n).replace(/\u202f/g, '\u00a0')
+}
+
 export function fcfa(montant) {
   if (montant === null || montant === undefined || montant === '') return '—'
-  return `${new Intl.NumberFormat('fr-FR').format(montant)} FCFA`
+  return `${nombre(montant)} FCFA`
 }
 
 export function dateLisible(iso) {

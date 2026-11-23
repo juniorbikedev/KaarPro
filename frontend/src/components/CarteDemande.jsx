@@ -8,7 +8,7 @@ export default function CarteDemande({ demande, pourPartenaire = false, children
   const v = demande.vehicule
 
   return (
-    <article className="carte ligne-vehicule carte-demande">
+    <article className={`carte ligne-vehicule carte-demande bord-${classe}`}>
       <div className="vignette vignette-petite">
         {v.photo ? <img src={v.photo} alt="" /> : <SansPhoto />}
       </div>

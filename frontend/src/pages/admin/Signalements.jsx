@@ -60,7 +60,7 @@ export default function Signalements() {
         ))}
       </div>
       {!liste && <p className="chargement">Chargement…</p>}
-      {liste?.length === 0 && <p className="carte">Aucun signalement dans cette catégorie.</p>}
+      {liste?.length === 0 && <p className="carte vide">Aucun signalement dans cette catégorie.</p>}
       <div className="liste-vehicules">
         {liste?.map((s) => {
           const [libelle, classe] = STATUT[s.statut]

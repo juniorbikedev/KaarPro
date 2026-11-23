@@ -79,7 +79,7 @@ export default function Missions() {
         <p className="alerte alerte-attente">Aucun agent actif. Créez un compte agent dans <Link to="/admin/utilisateurs">Utilisateurs</Link>.</p>
       )}
       {!reponse && <p className="chargement">Chargement…</p>}
-      {reponse?.data.length === 0 && <p className="carte">Aucune mission dans cette catégorie.</p>}
+      {reponse?.data.length === 0 && <p className="carte vide">Aucune mission dans cette catégorie.</p>}
       <div className="liste-vehicules">
         {reponse?.data.map((m) => {
           const d = m.demande

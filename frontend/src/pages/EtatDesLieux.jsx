@@ -3,11 +3,11 @@ import { Link, useParams } from 'react-router-dom'
 import { api, erreurApi } from '../api'
 import { useAuth } from '../auth/AuthContext'
 import PhotosConstat from '../components/PhotosConstat'
-import { dateHeure, fcfa } from '../libelles'
+import { dateHeure, fcfa, nombre } from '../libelles'
 
 const RETOUR = { client: '/demandes', vendeur: '/partenaire/demandes', agent: '/agent/missions', admin: '/admin/missions' }
 const DOCUMENTS = { carte_grise: 'Carte grise', assurance: 'Assurance' }
-const km = (n) => `${new Intl.NumberFormat('fr-FR').format(n)} km`
+const km = (n) => `${nombre(n)} km`
 
 /** Retour comparé au départ : kilométrage, carburant, dommages et photos côte à côte. */
 function Comparaison({ depart, retour }) {

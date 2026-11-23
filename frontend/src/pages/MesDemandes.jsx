@@ -114,7 +114,7 @@ export default function MesDemandes() {
         <Link to="/vehicules" className="bouton bouton-discret">Parcourir le catalogue</Link>
       </div>
       {erreur && <p className="alerte alerte-erreur">{erreur}</p>}
-      {demandes.length === 0 && <p className="carte">Vous n’avez encore envoyé aucune demande.</p>}
+      {demandes.length === 0 && <p className="carte vide">Vous n’avez encore envoyé aucune demande.</p>}
       <div className="liste-vehicules">
         {demandes.map((d) => {
           const signe = d.contrat?.signe_client_le

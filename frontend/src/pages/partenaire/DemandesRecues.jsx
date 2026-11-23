@@ -66,7 +66,7 @@ export default function DemandesRecues() {
         ))}
       </div>
       {!demandes && <p className="chargement">Chargement…</p>}
-      {demandes?.length === 0 && <p className="carte">Aucune demande dans cette catégorie.</p>}
+      {demandes?.length === 0 && <p className="carte vide">Aucune demande dans cette catégorie.</p>}
       <div className="liste-vehicules">
         {demandes?.map((d) => (
           <CarteDemande key={d.id} demande={d} pourPartenaire>

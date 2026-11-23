@@ -42,7 +42,7 @@ export default function Missions() {
       </div>
       {erreur && <p className="alerte alerte-erreur">{erreur}</p>}
       {!missions && <p className="chargement">Chargement…</p>}
-      {missions?.length === 0 && <p className="carte">Aucune mission dans cette catégorie.</p>}
+      {missions?.length === 0 && <p className="carte vide">Aucune mission dans cette catégorie.</p>}
       <div className="liste-vehicules">
         {missions?.map((m) => {
           const d = m.demande

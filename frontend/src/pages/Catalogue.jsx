@@ -79,7 +79,7 @@ export default function Catalogue() {
       ) : (
         <>
           <p className="champ-aide">{meta?.total ?? 0} véhicule(s) trouvé(s)</p>
-          {resultat.data.length === 0 && <article className="carte">Aucun véhicule ne correspond à ces critères.</article>}
+          {resultat.data.length === 0 && <article className="carte vide">Aucun véhicule ne correspond à ces critères.</article>}
           <div className="grille-vehicules">
             {resultat.data.map((v) => <CarteVehicule key={v.id} vehicule={v} />)}
           </div>

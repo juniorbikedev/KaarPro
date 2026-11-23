@@ -3,24 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../auth/AuthContext'
 import CarteVehicule from '../components/CarteVehicule'
+import Icone from '../components/Icone'
 import { fcfa } from '../libelles'
-
-/** Petites icônes au trait, dans la couleur du texte. */
-function Icone({ nom }) {
-  const traits = {
-    bouclier: <><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" /><path d="M9 12l2 2 4-4" /></>,
-    appareil: <><path d="M4 8h3l2-2h6l2 2h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></>,
-    telephone: <><rect x="7" y="3" width="10" height="18" rx="2" /><path d="M11 18h2" /></>,
-    contrat: <><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4M10 12h5M10 16h3" /></>,
-    loupe: <><circle cx="11" cy="11" r="6" /><path d="M20 20l-4.5-4.5" /></>,
-    message: <><path d="M4 5h16v11H9l-5 4z" /></>,
-  }
-  return (
-    <svg className="acc-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {traits[nom]}
-    </svg>
-  )
-}
 
 const ETAPES = [
   ['Trouvez', 'Filtrez par marque, ville ou prix, et ne gardez que les véhicules libres à vos dates.'],
@@ -192,7 +176,7 @@ export default function Accueil() {
         <div className="acc-atouts">
           {ATOUTS.map(([icone, titre, texte]) => (
             <article key={titre} className="acc-atout">
-              <Icone nom={icone} />
+              <Icone nom={icone} className="acc-icone" />
               <h3>{titre}</h3>
               <p>{texte}</p>
             </article>

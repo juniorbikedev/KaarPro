@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, erreurApi } from '../api'
 import { useAuth } from '../auth/AuthContext'
-import { dateLisible, fcfa } from '../libelles'
+import { dateLisible, fcfa, nombre } from '../libelles'
 
 // Sur un contrat, la date complète (avec l'année) est indispensable
 const horodatage = (iso) => new Date(iso).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })
@@ -72,7 +72,7 @@ export default function Contrat() {
         <dl className="details">
           <dt>Véhicule</dt><dd>{v.marque} {v.modele} ({v.annee})</dd>
           <dt>Immatriculation</dt><dd>{v.immatriculation}</dd>
-          <dt>Kilométrage</dt><dd>{new Intl.NumberFormat('fr-FR').format(v.kilometrage)} km</dd>
+          <dt>Kilométrage</dt><dd>{nombre(v.kilometrage)} km</dd>
         </dl>
 
         <h2>Conditions financières</h2>

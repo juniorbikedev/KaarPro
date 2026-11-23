@@ -3,10 +3,10 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, erreurApi } from '../../api'
 import Champ from '../../components/Champ'
 import PhotosConstat from '../../components/PhotosConstat'
-import { fcfa, NIVEAUX_CARBURANT } from '../../libelles'
+import { NIVEAUX_CARBURANT, fcfa, nombre } from '../../libelles'
 
 const DOCUMENTS = { carte_grise: 'Carte grise', assurance: 'Assurance' }
-const km = (n) => `${new Intl.NumberFormat('fr-FR').format(n)} km`
+const km = (n) => `${nombre(n)} km`
 
 /** Rappel du constat de départ, pour que l'agent compare au retour. */
 function ConstatDepart({ depart }) {

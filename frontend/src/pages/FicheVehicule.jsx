@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Icone from '../components/Icone'
 import { Link, useParams } from 'react-router-dom'
 import { api, erreurApi } from '../api'
 import { useAuth } from '../auth/AuthContext'
@@ -7,7 +8,7 @@ import { SansPhoto } from '../components/CarteVehicule'
 import DemanderInspection from '../components/DemanderInspection'
 import DemandeVehicule from '../components/DemandeVehicule'
 import Signaler from '../components/Signaler'
-import { BOITES, CARBURANTS, CATEGORIES, ETATS, fcfa } from '../libelles'
+import { BOITES, CARBURANTS, CATEGORIES, ETATS, fcfa, nombre } from '../libelles'
 
 /** Cas « Consulter la fiche d'un véhicule ». */
 export default function FicheVehicule() {
@@ -30,10 +31,13 @@ export default function FicheVehicule() {
 
   return (
     <section>
-      <p><Link to="/vehicules">← Retour au catalogue</Link></p>
+      <p><Link to="/vehicules" className="retour"><Icone nom="retour" />Retour au catalogue</Link></p>
       <div className="fiche">
         <div>
-          <div className="galerie-principale">{photos.length ? <img src={photos[photo].url} alt={`${vehicule.marque} ${vehicule.modele}`} /> : <SansPhoto />}</div>
+          <div className="galerie-principale">
+            {photos.length ? <img src={photos[photo].url} alt={`${vehicule.marque} ${vehicule.modele}`} /> : <SansPhoto />}
+            {photos.length > 1 && <span className="compteur-photos">{photo + 1} / {photos.length}</span>}
+          </div>
           {photos.length > 1 && (
             <div className="galerie-miniatures">
               {photos.map((p, i) => (
@@ -55,20 +59,37 @@ export default function FicheVehicule() {
             {vehicule.verifie_le && <span className="pastille pastille-verifie" title="Le véhicule correspond à ses documents">✓ Vérifié par un agent</span>}
             </div>
             <h1>{vehicule.marque} {vehicule.modele}</h1>
-            <p className="champ-aide">Proposé par {vehicule.partenaire.nom_commercial} · {vehicule.ville}</p>
-            <div className="prix prix-grand">
-              {vehicule.a_louer && <span><strong>{fcfa(vehicule.prix_jour)}</strong> / jour <small>(caution {fcfa(vehicule.montant_caution)})</small></span>}
-              {vehicule.a_vendre && <span>Prix de vente : <strong>{fcfa(vehicule.prix_vente)}</strong></span>}
+            <p className="champ-aide avec-icone"><Icone nom="lieu" />Proposé par {vehicule.partenaire.nom_commercial} · {vehicule.ville}</p>
+            <div className="bloc-prix">
+              {vehicule.a_louer && (
+                <div>
+                  <span className="bloc-prix-libelle">Location</span>
+                  <strong>{fcfa(vehicule.prix_jour)}</strong><span> / jour</span>
+                  <small>Caution {fcfa(vehicule.montant_caution)}, restituée au retour</small>
+                </div>
+              )}
+              {vehicule.a_vendre && (
+                <div>
+                  <span className="bloc-prix-libelle">Vente</span>
+                  <strong>{fcfa(vehicule.prix_vente)}</strong>
+                </div>
+              )}
             </div>
-            <dl className="details">
-              <dt>Année</dt><dd>{vehicule.annee}</dd>
-              <dt>Catégorie</dt><dd>{CATEGORIES[vehicule.categorie]}</dd>
-              <dt>Carburant</dt><dd>{CARBURANTS[vehicule.carburant]}</dd>
-              <dt>Boîte</dt><dd>{BOITES[vehicule.boite]}</dd>
-              <dt>Places</dt><dd>{vehicule.places}</dd>
-              <dt>Kilométrage</dt><dd>{new Intl.NumberFormat('fr-FR').format(vehicule.kilometrage)} km</dd>
-              <dt>État</dt><dd>{ETATS[vehicule.etat]}</dd>
-            </dl>
+            <ul className="specs">
+              {[
+                ['calendrier', 'Année', vehicule.annee],
+                ['categorie', 'Catégorie', CATEGORIES[vehicule.categorie]],
+                ['carburant', 'Carburant', CARBURANTS[vehicule.carburant]],
+                ['boite', 'Boîte', BOITES[vehicule.boite]],
+                ['places', 'Places', vehicule.places],
+                ['compteur', 'Kilométrage', `${nombre(vehicule.kilometrage)} km`],
+              ].map(([icone, libelle, valeur]) => (
+                <li key={libelle}><Icone nom={icone} /><span>{libelle}</span><strong>{valeur}</strong></li>
+              ))}
+            </ul>
+            <p className="etat-vehicule">
+              État : <span className={`statut ${vehicule.etat === 'disponible' ? 'statut-valide' : 'statut-attente'}`}>{ETATS[vehicule.etat]}</span>
+            </p>
             {vehicule.description && <p>{vehicule.description}</p>}
             {peutSignaler && <Signaler cible={{ vehicule_id: vehicule.id }} libelle="Signaler cette annonce" />}
             {utilisateur?.role === 'admin' && <DemanderInspection vehicule={vehicule} />}
