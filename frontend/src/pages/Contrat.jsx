@@ -46,7 +46,7 @@ export default function Contrat() {
       <article className="carte contrat">
         <header className="contrat-entete">
           <div>
-            <p className="logo">Kaar<strong>Pro</strong></p>
+            <p className="logo"><span>Kaar<strong>Pro</strong></span></p>
             <p className="champ-aide">Plateforme exploitée par TerangaAuto · Dakar</p>
           </div>
           <div className="contrat-numero">

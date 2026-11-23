@@ -2,14 +2,16 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api, erreurApi } from '../api'
 import { LIBELLES_ACTIVITE, useAuth } from '../auth/AuthContext'
+import CadreAuth from '../components/CadreAuth'
 import Champ from '../components/Champ'
 
 /** Choix du type de compte. */
 export function ChoixInscription() {
   return (
-    <section className="formulaire-page">
+    <CadreAuth>
       <h1>Créer un compte</h1>
-      <div className="grille-2">
+      <p className="intro">Choisissez le profil qui vous correspond.</p>
+      <div className="grille-2 choix-compte">
         <Link to="/inscription/client" className="carte carte-choix">
           <h2>Je suis client</h2>
           <p>Je veux louer ou acheter un véhicule.</p>
@@ -19,7 +21,7 @@ export function ChoixInscription() {
           <p>Je veux proposer mes véhicules à la vente, à la location, ou les deux.</p>
         </Link>
       </div>
-    </section>
+    </CadreAuth>
   )
 }
 
@@ -63,14 +65,14 @@ export function InscriptionClient() {
   }
 
   return (
-    <section className="formulaire-page">
+    <CadreAuth>
       <h1>Créer un compte client</h1>
       <form className="carte formulaire" onSubmit={envoyer} noValidate>
         {erreur.message && !Object.keys(erreur.champs).length && <p className="alerte alerte-erreur">{erreur.message}</p>}
         <ChampsCompte form={form} changer={(e) => setForm({ ...form, [e.target.name]: e.target.value })} champs={erreur.champs} />
         <button className="bouton" disabled={envoi}>{envoi ? 'Création…' : 'Créer mon compte'}</button>
       </form>
-    </section>
+    </CadreAuth>
   )
 }
 
@@ -101,7 +103,7 @@ export function InscriptionPartenaire() {
   }
 
   return (
-    <section className="formulaire-page">
+    <CadreAuth>
       <h1>Devenir partenaire</h1>
       <p className="intro">Votre compte sera vérifié par un administrateur avant que vous puissiez publier des véhicules.</p>
       <form className="carte formulaire" onSubmit={envoyer} noValidate>
@@ -130,6 +132,6 @@ export function InscriptionPartenaire() {
 
         <button className="bouton" disabled={envoi}>{envoi ? 'Envoi…' : 'Créer mon compte partenaire'}</button>
       </form>
-    </section>
+    </CadreAuth>
   )
 }
